@@ -1,0 +1,47 @@
+{
+  "name": "bumi-charcoal",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test lib/domain/risk.test.ts lib/domain/misc.test.ts",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "@prisma/client": "^5.22.0",
+    "@tailwindcss/postcss": "4.1.11",
+    "bcryptjs": "^3.0.3",
+    "csstype": "^3.2.3",
+    "motion": "12.23.0",
+    "next": "16.2.10",
+    "next-auth": "^4.24.15",
+    "prisma": "^5.22.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "tailwindcss": "4.1.11"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "20.19.4",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "tsx": "^4.23.13",
+    "typescript": "5.8.3"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

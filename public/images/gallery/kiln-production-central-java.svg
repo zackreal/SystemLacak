@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#202321"/>
+  <rect x="40" y="40" width="720" height="440" rx="16" fill="#171a18" stroke="#c76d42" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="590" cy="255" r="105" fill="#c76d42" fill-opacity="0.16" stroke="#c76d42" stroke-width="2"/>
+  <rect x="545" y="210" width="90" height="90" rx="8" fill="#103c35" stroke="#c4a064" stroke-width="2.5"/>
+  <rect x="140" y="175" width="110" height="110" rx="10" fill="#2b302d" stroke="#c4a064" stroke-opacity="0.4"/>
+  <rect x="275" y="175" width="110" height="110" rx="10" fill="#2b302d" stroke="#c4a064" stroke-opacity="0.4"/>
+  <rect x="140" y="305" width="110" height="65" rx="8" fill="#c76d42" fill-opacity="0.25" stroke="#c76d42"/>
+  <rect x="275" y="305" width="110" height="65" rx="8" fill="#2f6b53" fill-opacity="0.3" stroke="#2f6b53"/>
+  <text x="80" y="95" fill="#c76d42" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="3">PRODUCTION LINE • CENTRAL JAVA</text>
+  <text x="80" y="122" fill="#f6f4ee" font-family="serif" font-size="26">High-Density 25mm Cube Extrusion &amp; Oven Curing</text>
+  <text x="80" y="425" fill="#f6f4ee" fill-opacity="0.7" font-family="sans-serif" font-size="14">100% pure coconut shell carbonized raw material compressed with zero chemical accelerants.</text>
+</svg>

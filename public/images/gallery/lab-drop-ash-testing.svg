@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#f6f4ee"/>
+  <rect x="40" y="40" width="720" height="440" rx="16" fill="#ffffff" stroke="#d8ddd6" stroke-width="2"/>
+  <rect x="85" y="165" width="200" height="190" rx="12" fill="#103c35"/>
+  <text x="115" y="215" fill="#c4a064" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="2">ASH CONTENT</text>
+  <text x="115" y="275" fill="#f6f4ee" font-family="serif" font-size="48">2.1%</text>
+  <text x="115" y="315" fill="#f6f4ee" fill-opacity="0.75" font-family="sans-serif" font-size="13">White compact ash</text>
+  <rect x="305" y="165" width="200" height="190" rx="12" fill="#f6f4ee" stroke="#d8ddd6"/>
+  <text x="335" y="215" fill="#c76d42" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="2">CALORIFIC VALUE</text>
+  <text x="335" y="275" fill="#103c35" font-family="serif" font-size="44">7,620</text>
+  <text x="335" y="315" fill="#626b65" font-family="sans-serif" font-size="13">kcal/kg verified</text>
+  <rect x="525" y="165" width="190" height="190" rx="12" fill="#f6f4ee" stroke="#d8ddd6"/>
+  <text x="555" y="215" fill="#2f6b53" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="2">MOISTURE</text>
+  <text x="555" y="275" fill="#103c35" font-family="serif" font-size="48">4.3%</text>
+  <text x="555" y="315" fill="#626b65" font-family="sans-serif" font-size="13">Drop test passed 3x</text>
+  <text x="85" y="95" fill="#c76d42" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="3">PRE-SHIPMENT QUALITY LAB • COA BATCH</text>
+  <text x="85" y="122" fill="#103c35" font-family="serif" font-size="26">5-Stage Laboratory Ash, Moisture &amp; Drop Verification</text>
+  <text x="85" y="425" fill="#626b65" font-family="sans-serif" font-size="14">Independent surveyor sampling prior to export master carton sealing.</text>
+</svg>

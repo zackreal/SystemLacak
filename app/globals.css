@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-dm-serif), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-forest: #103c35;
+  --color-forest-deep: #092a26;
+  --color-ink: #202321;
+  --color-ivory: #f6f4ee;
+  --color-paper: #fffefa;
+  --color-muted: #626b65;
+  --color-gold: #c4a064;
+  --color-copper: #c76d42;
+  --color-border: #d8ddd6;
+  --color-success: #2f6b53;
+  --color-warning: #8a5c16;
+  --color-error: #a23a34;
+
+}
+
+/* Portal palette (login + admin/owner/client). Plain :root vars so they always ship,
+   even when no Tailwind utility references them. The public site keeps the @theme tokens. */
+:root {
+  --font-jakarta: var(--font-plus-jakarta), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --color-canvas: #f5f4f0;     /* warm stone page background */
+  --color-card: #ffffff;
+  --color-sunk: #ebe8e2;       /* recessed fills, table heads, hover */
+  --color-rule: #e1ddd6;       /* hairlines */
+  --color-tx: #1d1b19;         /* body text */
+  --color-tx-soft: #6b655d;    /* secondary text */
+  --color-tx-faint: #9a948b;
+  --color-dye: #2f4580;        /* indigo batik: primary actions */
+  --color-dye-deep: #263a6d;
+  --color-dye-tint: #eef1f8;
+  --color-husk: #9c6e45;       /* coconut husk: warm secondary accent */
+  --color-husk-tint: #f1e8dc;
+  --color-leaf: #3d7a52;
+  --color-leaf-tint: #e7f1ea;
+  --color-sun: #a36a12;        /* turmeric: needs attention */
+  --color-sun-tint: #faf0dc;
+  --color-clay: #b0463a;       /* fired clay: problem */
+  --color-clay-tint: #f7e5e2;
+  --color-ember: #e2661f;      /* signal orange, shared with the public site */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Typography Headings */
+h1, h2, h3, .font-display {
+  letter-spacing: -0.03em;
+}
+
+/* Tabular figures for numbers and KPI dashboards */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Cut-Corner Motifs */
+.cut-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.cut-corner-lg {
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+}
+
+/* Card Foundations */
+.card-ivory {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(16, 60, 53, 0.04), 0 8px 24px rgba(16, 60, 53, 0.04);
+}
+
+.card-forest {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border: 1px solid rgba(196, 160, 100, 0.2);
+}
+
+/* Button & Interactive styles */
+button, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Focus visibility for accessibility (WCAG 2.2 AA) */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.portal button:focus-visible,
+.portal input:focus-visible,
+.portal select:focus-visible,
+.portal textarea:focus-visible,
+.portal a:focus-visible,
+.site button:focus-visible,
+.site input:focus-visible,
+.site select:focus-visible,
+.site textarea:focus-visible,
+.site a:focus-visible {
+  outline: 2px solid var(--color-dye);
+  outline-offset: 2px;
+}
+
+.portal, .site {
+  font-family: var(--font-jakarta);
+  background-color: var(--color-canvas);
+  color: var(--color-tx);
+  font-feature-settings: "ss01";
+}
+
+.portal h1, .portal h2, .portal h3, .site h1, .site h2, .site h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Shared portal controls. These are unlayered, so they beat Tailwind utilities:
+   override them with the important modifier (e.g. pl-9!). */
+/* Shared portal form controls */
+.p-input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-card);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-tx);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.p-input::placeholder { color: var(--color-tx-faint); }
+.p-input:hover { border-color: #d3cfc7; }
+.p-input:focus {
+  outline: none;
+  border-color: var(--color-dye);
+  box-shadow: 0 0 0 3px rgba(59, 79, 133, 0.14);
+}
+.p-input:disabled { background: var(--color-sunk); color: var(--color-tx-soft); }
+.p-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.p-hint { margin-top: 0.375rem; font-size: 0.75rem; color: var(--color-tx-soft); }
+
+.p-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 8px; padding: 0.625rem 1rem;
+  font-size: 0.875rem; font-weight: 600; line-height: 1.25rem;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+.p-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.p-btn-primary { background: var(--color-dye); color: #fff; box-shadow: 0 6px 16px -8px rgba(47, 69, 128, 0.7); }
+.p-btn-primary:hover:not(:disabled) { background: var(--color-dye-deep); }
+.p-btn-quiet { background: var(--color-card); color: var(--color-tx); border: 1px solid var(--color-rule); }
+.p-btn-quiet:hover:not(:disabled) { background: var(--color-sunk); }
+.p-btn-ghost { color: var(--color-tx-soft); }
+.p-btn-ghost:hover:not(:disabled) { background: var(--color-sunk); color: var(--color-tx); }
+.p-btn-danger { background: var(--color-clay-tint); color: var(--color-clay); }
+.p-btn-danger:hover:not(:disabled) { background: #f1d6d1; }
+.p-btn-sm { padding: 0.375rem 0.75rem; font-size: 0.8125rem; border-radius: 7px; }
+
+.p-panel { background: var(--color-card); border-radius: 12px; border: 1px solid var(--color-rule); }
+
+::selection {
+  background: rgba(196, 160, 100, 0.25);
+  color: var(--color-forest-deep);
+}
+
+/* Form Inputs */
+.field-input {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  padding: 0.75rem 1rem;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-input:focus {
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 1px var(--color-forest);
+}
+
+.field-input::placeholder {
+  color: #8c948e;
+}
+
+/* Motion Accessibility Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Public site texture & motion ---------- */
+
+/* Paper-like grain over coloured panels. Purely decorative. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain-light::after {
+  mix-blend-mode: screen;
+  opacity: 0.18;
+}
+
+/* The hero's shipping route draws itself once on load */
+@keyframes route-draw {
+  from { stroke-dashoffset: var(--route-len, 900); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes arrive {
+  0%, 70% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes ember {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.route-draw {
+  stroke-dasharray: var(--route-len, 900);
+  animation: route-draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
+}
+.route-arrive {
+  animation: arrive 2.8s ease-out both;
+}
+.ember-glow {
+  animation: ember 3.2s ease-in-out infinite;
+}
+
+/* ---------- Public site: sharper, export-industrial controls ---------- */
+.site {
+  background-color: #f5f4f0;
+  color: #1d1b19;
+}
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  padding: 0.625rem 1.05rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.s-btn:active { transform: translateY(1px); }
+.s-btn-primary { background: #2f4580; color: #fff; box-shadow: 0 6px 16px -8px rgba(47, 69, 128, 0.7); }
+.s-btn-primary:hover { background: #263a6d; box-shadow: 0 10px 22px -10px rgba(47, 69, 128, 0.8); }
+.s-btn-dark { background: #1d1b19; color: #fff; }
+.s-btn-dark:hover { background: #000; }
+.s-btn-outline { border: 1px solid #cfcac1; color: #1d1b19; background: #fff; }
+.s-btn-outline:hover { border-color: #1d1b19; }
+.s-btn-ghost { color: #1d1b19; }
+.s-btn-ghost:hover { background: #ebe8e2; }
+.s-btn-light { background: #fff; color: #1d1b19; }
+.s-btn-light:hover { background: #f5f4f0; }
+.s-btn-lg { padding: 0.8rem 1.35rem; font-size: 0.9375rem; }
+
+/* Faint engineering grid behind some panels */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(29, 27, 25, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 27, 25, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.grid-lines-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Endless ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+
+/* Port markers pulse */
+@keyframes port-pulse {
+  0% { r: 3; opacity: 0.7; }
+  100% { r: 12; opacity: 0; }
+}
+.port-pulse { animation: port-pulse 2.4s ease-out infinite; }
+
+/* Portal: panels rise in one after another on page load */
+@keyframes p-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.p-rise > * {
+  animation: p-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.p-rise > *:nth-child(2) { animation-delay: 0.06s; }
+.p-rise > *:nth-child(3) { animation-delay: 0.12s; }
+.p-rise > *:nth-child(4) { animation-delay: 0.18s; }
+.p-rise > *:nth-child(5) { animation-delay: 0.24s; }
+.p-rise > *:nth-child(n + 6) { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .p-rise > * { animation: none; }
+}

@@ -1,0 +1,245 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  password     String
+  name         String
+  role         String    @default("client") // "client", "admin", "owner"
+  companyName  String?
+  status       String    @default("active") // "active", "inactive"
+  lastLoginAt  DateTime?
+  mustChangePassword Boolean @default(false) // true untuk akun baru dengan password sementara
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  clientProfile ClientProfile?
+  clientOrders  Order[]        @relation("ClientOrders")
+  createdOrders Order[]        @relation("CreatedByAdmin")
+  notifications Notification[]
+  trackingLogs  OrderTrackingLog[]
+  documents     Document[]
+  reportedIssues Issue[]
+  auditLogs     AuditLog[]
+  galleryItems  GalleryItem[]
+  articles      Article[]
+}
+
+model ClientProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName   String
+  country       String
+  city          String?
+  address       String?
+  phone         String?
+  contactPerson String?
+  taxId         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Inquiry {
+  id                   String   @id @default(cuid())
+  referenceCode        String   @unique // e.g. RFQ-2026-001
+  productCategory      String   // shape key: "cube", "hexagonal", "pillow", "flat", "custom"
+  specificationDetail  String?
+  packagingPreference  String?
+  volume               String
+  destinationCountry   String
+  destinationPort      String?
+  incotermPreference   String?  // FOB, CNF, CIF
+  companyName          String
+  contactName          String
+  businessEmail        String
+  phone                String
+  notes                String?
+  status               String   @default("new") // new, reviewing, need_information, quotation_prepared, quotation_sent, negotiation, won, lost, nurture
+  lostReason           String?
+  assignedSalesId      String?
+  sourcePage           String?  @default("/request-a-quote")
+  orders               Order[]
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Milestone {
+  id         String   @id @default(cuid())
+  code       String   @unique // e.g. M01_ORDER_CONFIRMED
+  name       String   // e.g. "Order Confirmed"
+  phase      String   // "production", "packing_documents", "shipping", "delivery"
+  sequence   Int
+  isActive   Boolean  @default(true)
+
+  currentOrders Order[]
+  fromLogs      OrderTrackingLog[] @relation("FromMilestone")
+  toLogs        OrderTrackingLog[] @relation("ToMilestone")
+  issues        Issue[]
+}
+
+model Order {
+  id                   String    @id @default(cuid())
+  orderNo              String    @unique // e.g. BC-2026-001
+  clientId             String
+  client               User      @relation("ClientOrders", fields: [clientId], references: [id])
+  blNumber             String?
+  productCategory      String    // shape label: "Cube briquettes", "Hexagonal briquettes", ...
+  cargoDescription     String
+  quantity             Float
+  unit                 String    @default("MT") // Metric Tons
+  cargoValue           Float?    // In USD, visible only to Admin and Owner
+  currency             String    @default("USD")
+  incoterm             String    // FOB, CNF, CIF
+  originPort           String    @default("Tanjung Emas, Semarang")
+  destinationPort      String
+  destinationCountry   String
+  carrierName          String?
+  etd                  DateTime? // Estimated Time of Departure
+  etaInitial           DateTime  // Baseline ETA (never modified once set)
+  etaCurrent           DateTime  // Current dynamic ETA
+  atd                  DateTime? // Actual Time of Departure (diisi saat On Board)
+  isDelayFlagged       Boolean   @default(false) // Toggle "Tandai terlambat" dari Quick Update
+  inquiryId            String?
+  inquiry              Inquiry?  @relation(fields: [inquiryId], references: [id])
+  actualArrivalDate    DateTime?
+  currentMilestoneId   String
+  currentMilestone     Milestone @relation(fields: [currentMilestoneId], references: [id])
+  riskLevel            String    @default("green") // "green", "yellow", "red"
+  internalReferenceUrl String?   // Private carrier tracking URL, hidden from Client
+  status               String    @default("active") // "active", "arrived", "cancelled"
+  cancelReason         String?
+  createdById          String
+  createdBy            User      @relation("CreatedByAdmin", fields: [createdById], references: [id])
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  trackingLogs OrderTrackingLog[]
+  documents    Document[]
+  issues       Issue[]
+  notifications Notification[]
+}
+
+model OrderTrackingLog {
+  id              String    @id @default(cuid())
+  orderId         String
+  order           Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fromMilestoneId String?
+  fromMilestone   Milestone? @relation("FromMilestone", fields: [fromMilestoneId], references: [id])
+  toMilestoneId   String
+  toMilestone     Milestone @relation("ToMilestone", fields: [toMilestoneId], references: [id])
+  locationNote    String?
+  delayNote       String?
+  etaSnapshot     DateTime?
+  reason          String?   // Mandatory if skipping or backtracking milestone (internal, tidak tampil ke client)
+  eventAt         DateTime  @default(now()) // Waktu kejadian sebenarnya; changedAt = waktu input
+  visibleToClient Boolean   @default(true)
+  changedById     String
+  changedBy       User      @relation(fields: [changedById], references: [id])
+  changedAt       DateTime  @default(now())
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type         String   // "BL", "COMMERCIAL_INVOICE", "PACKING_LIST", "PEB", "PIB", "COA", "COO", "MSDS", "OTHER"
+  fileName     String
+  originalName String
+  storagePath  String   // Private disk storage path
+  mimeType     String   @default("application/pdf")
+  sizeBytes    Int
+  version      Int      @default(1)
+  visibility   String   @default("internal") // "client", "internal"
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+  uploadedAt   DateTime @default(now())
+}
+
+model Issue {
+  id          String     @id @default(cuid())
+  orderId     String
+  order       Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  milestoneId String?
+  milestone   Milestone? @relation(fields: [milestoneId], references: [id])
+  category    String     // "delay", "quality", "documentation", "customs", "carrier"
+  description String
+  severity    String     @default("medium") // "low", "medium", "high"
+  status      String     @default("open") // "open", "resolved"
+  reportedById String
+  reportedBy  User       @relation(fields: [reportedById], references: [id])
+  resolvedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderId   String?
+  order     Order?    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type      String    @default("status_update") // "milestone", "eta_change", "document_shared", "alert"
+  title     String
+  message   String
+  isRead    Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String   // "CREATE_ORDER", "UPDATE_MILESTONE", "UPLOAD_DOC", "LOGIN", "EXPORT_REPORT"
+  entity    String   // "order", "document", "milestone", "user"
+  entityId  String
+  details   String?  // JSON stringified audit details
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   // "Loading & Stuffing", "Production & Kiln", "Quality Lab", "Packaging OEM", "Shipment"
+  location    String?
+  caption     String
+  imageUrl    String
+  projectDate DateTime @default(now())
+  isPublished Boolean  @default(true)
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Article {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  category      String   // "Factory Activity", "Shipment Dispatch", "Technical Guide", "Export Operations", "Compliance"
+  excerpt       String
+  content       String
+  coverImageUrl String?
+  authorName    String   @default("Bumi Charcoal Export Desk")
+  isPublished   Boolean  @default(true)
+  publishedAt   DateTime @default(now())
+  createdById   String
+  createdBy     User     @relation(fields: [createdById], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Penomoran urut yang aman (RFQ-2026-0001, BC-2026-0001)
+model Counter {
+  key   String @id
+  value Int    @default(0)
+}
