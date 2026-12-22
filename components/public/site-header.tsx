@@ -6,6 +6,7 @@ import Link from "next/link";
 import { List, X, WhatsappLogo, ArrowRight } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { ScrollProgress } from "@/components/public/motion";
+import { company, whatsappUrl } from "@/lib/company";
 
 const navLinks = [
   { href: "/#products", label: "Products" },
@@ -41,15 +42,15 @@ export function SiteHeader() {
             Exporting from Tanjung Emas, Semarang (IDSRG)
           </p>
           <div className="flex items-center gap-5">
-            <span>NIB 0000000000000</span>
+            <span>NIB {company.nib}</span>
             <a
-              href="https://wa.me/620000000000"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-[#f5f4f0] transition hover:text-white"
             >
               <WhatsappLogo size={15} weight="fill" />
-              +62 800 0000 0000
+              {company.whatsappLabel}
             </a>
           </div>
         </div>

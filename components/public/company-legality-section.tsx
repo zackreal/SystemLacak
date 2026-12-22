@@ -5,19 +5,20 @@ import Image from "next/image";
 import { X, MagnifyingGlassPlus } from "@phosphor-icons/react";
 import { Section, SectionHead } from "@/components/public/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/public/motion";
+import { company } from "@/lib/company";
 
 const docs = [
-  { src: "/images/legalitas-pt-1.webp", title: "Business identification number (NIB)", detail: "0000000000000" },
-  { src: "/images/legalitas-pt-2.webp", title: "Business classification (KBLI)", detail: "46900, wholesale trade" },
+  { src: company.legalDocs[0], title: "Business identification number (NIB)", detail: company.nib },
+  { src: company.legalDocs[1], title: "Business classification (KBLI)", detail: "46900, wholesale trade" },
 ];
 
 const facts = [
   { label: "Company", value: "PT Bumi Perkasa Nanjaya" },
   { label: "Trading as", value: "Bumi Charcoal" },
-  { label: "NIB", value: "0000000000000" },
+  { label: "NIB", value: company.nib },
   { label: "KBLI", value: "46900, large-scale wholesale" },
-  { label: "Tax ID (NPWP)", value: "0000000000000000" },
-  { label: "Registered office", value: "Alamat disamarkan, Cakung, Jakarta Timur 13940" },
+  { label: "Tax ID (NPWP)", value: company.npwp },
+  { label: "Registered office", value: company.address },
   { label: "Port of loading", value: "Tanjung Emas, Semarang" },
 ];
 

@@ -39,7 +39,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Prisma 5, NextAu
 | Login | NextAuth, bcrypt, sesi JWT | Simulasi di browser |
 | Tampilan | `components/` | `components/` yang sama |
 
-GitHub Pages hanya menyajikan berkas statis. Karena itu `npm run build:demo` memakai komponen asli dan mengganti lapisan servernya dengan berkas di `demo/`. Setiap push ke `main` membangun dan menerbitkan demo secara otomatis. Kontak dan dokumen legal perusahaan disamarkan di demo.
+GitHub Pages hanya menyajikan berkas statis. Karena itu `npm run build:demo` memakai komponen asli dan mengganti lapisan servernya dengan berkas di `demo/`. Setiap push ke `main` membangun dan menerbitkan demo secara otomatis. Kontak dan dokumen legal perusahaan disamarkan di repo dan demo; nilai aslinya diisi lewat `.env`.
 
 ## Menjalankan di komputer lokal
 

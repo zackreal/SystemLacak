@@ -42,3 +42,6 @@ next-env.d.ts
 output/
 storage/
 .demo-build/
+
+# Scan legalitas asli: hanya di komputer lokal
+public/images/legalitas-pt-*

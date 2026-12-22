@@ -6,6 +6,7 @@ import { CheckCircle, ArrowLeft, SpinnerGap } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { Reveal } from "@/components/public/motion";
 import { normalizeProductLine } from "@/lib/domain/constants";
+import { whatsappUrl } from "@/lib/company";
 
 const SHAPES = [
   "Cube 25 mm",
@@ -182,7 +183,7 @@ export function RfqSection() {
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-tx-soft)]">
             Rather talk first?{" "}
             <a
-              href="https://wa.me/620000000000?text=Hello%20Bumi%20Charcoal%2C%20I%27d%20like%20a%20price%20for%20coconut%20charcoal."
+              href={whatsappUrl("Hello Bumi Charcoal, I'd like a price for coconut charcoal.")}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-[var(--color-dye)] hover:underline"

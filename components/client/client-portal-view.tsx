@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FilePdf, WhatsappLogo } from "@phosphor-icons/react";
 import { formatDate, formatDateTime, formatDayMonth } from "@/lib/format";
 import { Journey, StatusChip, type JourneyTone } from "@/components/portal/journey";
+import { whatsappUrl } from "@/lib/company";
 
 interface Milestone {
   id: string;
@@ -325,7 +326,7 @@ export function ClientPortalView({ orders, allMilestones }: ClientPortalViewProp
               Our export team replies on WhatsApp during Indonesian office hours (WIB).
             </p>
             <a
-              href={`https://wa.me/620000000000?text=${encodeURIComponent(`Hello Bumi Charcoal, I have a question about order ${order.orderNo}.`)}`}
+              href={whatsappUrl(`Hello Bumi Charcoal, I have a question about order ${order.orderNo}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="p-btn p-btn-primary mt-4"

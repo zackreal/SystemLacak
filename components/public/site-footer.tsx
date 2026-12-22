@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { company, whatsappUrl } from "@/lib/company";
 
 export function SiteFooter() {
   return (
@@ -46,27 +47,27 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-[15px] text-[#f4f3f0]/70">
               <li>
                 <a
-                  href="https://wa.me/620000000000?text=Hello%20Bumi%20Charcoal%2C%20I%27d%20like%20to%20ask%20about%20your%20coconut%20charcoal."
+                  href={whatsappUrl("Hello Bumi Charcoal, I'd like to ask about your coconut charcoal.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition hover:text-white"
                 >
-                  WhatsApp +62 800 0000 0000
+                  WhatsApp {company.whatsappLabel}
                 </a>
               </li>
               <li>
-                <a href="mailto:export@example.com" className="transition hover:text-white">
-                  export@example.com
+                <a href={`mailto:${company.email}`} className="transition hover:text-white">
+                  {company.email}
                 </a>
               </li>
-              <li className="leading-relaxed">Alamat disamarkan, Penggilingan, Cakung, Jakarta Timur 13940</li>
+              <li className="leading-relaxed">{company.address}</li>
               <li>Ships from Tanjung Emas, Semarang</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-[#f4f3f0]/50 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} PT Bumi Perkasa Nanjaya. NIB 0000000000000, NPWP 0000000000000000.</p>
+          <p>© {new Date().getFullYear()} PT Bumi Perkasa Nanjaya. NIB {company.nib}, NPWP {company.npwp}.</p>
           <p>Personal data is handled under Indonesia&apos;s Personal Data Protection Law (UU No. 27/2022).</p>
         </div>
 
