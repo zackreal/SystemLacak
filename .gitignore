@@ -41,3 +41,4 @@ next-env.d.ts
 .ppt_build/
 output/
 storage/
+.demo-build/

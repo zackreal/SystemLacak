@@ -71,12 +71,12 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center lg:flex" aria-label="Main">
+          <nav className="hidden items-center xl:flex" aria-label="Main">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="group relative px-3 py-2 text-[14px] font-medium text-[#4a4540] transition hover:text-[#1d1b19]"
+                className="group relative whitespace-nowrap px-3 py-2 text-[14px] font-medium text-[#4a4540] transition hover:text-[#1d1b19]"
               >
                 {l.label}
                 <span className="absolute inset-x-3 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-[#e2661f] transition-transform duration-300 group-hover:scale-x-100" />
@@ -97,7 +97,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#1d1b19] transition hover:bg-[#ebe8e2] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#1d1b19] transition hover:bg-[#ebe8e2] xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -113,7 +113,7 @@ export function SiteHeader() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="overflow-hidden border-t border-[#dedad3] bg-white lg:hidden"
+              className="overflow-hidden border-t border-[#dedad3] bg-white xl:hidden"
             >
               <nav className="flex flex-col px-5 pt-3" aria-label="Main">
                 {navLinks.map((l, i) => (
